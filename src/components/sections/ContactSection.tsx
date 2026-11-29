@@ -8,7 +8,7 @@ const MAILTO = `mailto:${EMAIL}`;
 
 const channels = [
   { Icon: Mail, label: 'Email', value: EMAIL, href: MAILTO },
-  { Icon: LinkedinIcon, label: 'LinkedIn', value: 'in/rushikesh-hulage', href: 'https://www.linkedin.com/in/rushikesh-hulage-46018522b/' },
+  { Icon: LinkedinIcon, label: 'LinkedIn', value: 'in/RushikeshHulage', href: 'https://www.linkedin.com/in/RushikeshHulage/' },
   { Icon: GithubIcon, label: 'GitHub', value: 'hulagerushikesh', href: 'https://github.com/hulagerushikesh' },
   { Icon: MapPin, label: 'Location', value: 'Pune, India · relocation or remote', href: null },
 ];

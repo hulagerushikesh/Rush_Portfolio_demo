@@ -9,7 +9,7 @@ import { usePrefersReducedMotion } from '@/lib/motion';
 
 const smallLinks = [
   { label: 'GitHub', href: 'https://github.com/hulagerushikesh', Icon: GithubIcon },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rushikesh-hulage-46018522b/', Icon: LinkedinIcon },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/RushikeshHulage/', Icon: LinkedinIcon },
   { label: 'Résumé (PDF)', href: '/resume/Rushikesh_Hulage_Resume.pdf', Icon: FileText },
 ];
 
