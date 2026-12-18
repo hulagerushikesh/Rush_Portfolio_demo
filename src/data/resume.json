@@ -1,80 +1,111 @@
 {
   "personalInfo": {
     "name": "Rushikesh Hulage",
-    "title": "Software Engineer - Identity & Platform Engineering",
+    "title": "Software Engineer - Customer Identity & Agentic AI",
     "email": "hulagerushikesh@gmail.com",
     "location": "Pune, Maharashtra",
     "linkedin": "https://www.linkedin.com/in/RushikeshHulage/",
     "github": "https://github.com/hulagerushikesh"
   },
-  "summary": "Software Engineer with 3 years on a customer-facing authentication platform at enterprise scale. I work at the protocol level across OAuth 2.0, OpenID Connect, JWT/JWKS, SSO and federation, and on the security layer beneath — PKI, X.509 lifecycle, mTLS and TLS termination. Outside work I build applied AI/ML systems: agentic RAG, real-time computer vision and quantitative platforms.",
+  "summary": "Software engineer with 3+ years in enterprise Customer Identity and Access Management at Telstra: Java and Spring Boot identity services, OAuth and OpenID Connect integrations, PingFederate and platform migrations. I also design, ship and run AI systems in Python, including a live agentic RAG platform and a published MCP server.",
   "experience": [
     {
-      "title": "Software Engineer, Identity & Platform Engineering",
+      "title": "Software Engineer, Customer Identity & Access Management",
       "company": "Telstra",
       "location": "Pune",
       "startDate": "July 2023",
       "endDate": "Present",
-      "description": [
-        "Zero sign-in downtime across 15+ app migrations from PCF to OpenShift. Part of the team that rebuilt auth integration, secure routing and IP allow-lists ahead of each cutover.",
-        "Certificate expiry no longer an outage risk. Worked on end-to-end mTLS with automated X.509 issuance and rotation, and TLS termination at the CDN edge.",
-        "Edge security moved with no downtime. Worked on the move from a legacy WAF to AWS CloudFront and WAFv2 across 10+ apps, with a phased DNS cutover.",
-        "Single sign-on and single logout across enterprise apps. Configured OIDC and OAuth clients in PingFederate and SecureAuth, including federation with Salesforce and Entra ID.",
-        "Java and Spring Boot services for registration, sign-in, token exchange, MFA and RBAC, plus upgrades, vulnerability fixes and CI/CD automation."
+      "intro": "I work on the platform behind Telstra's customer sign-in and registration: the Java services, the OAuth and OpenID Connect integrations, and the migrations and security changes around them.",
+      "groups": [
+        {
+          "heading": "Identity engineering",
+          "bullets": [
+            "Build Java and Spring Boot identity microservices behind customer registration, sign-in, account management and identity lifecycle journeys.",
+            "Configure OpenID Connect clients in PingFederate for single sign-on, covering redirect URIs, CORS and logout flows.",
+            "Analyse OAuth scopes, SCIM operations and identity API calls to find and fix integration failures between services.",
+            "Trace federation and tenant-mapping defects through Splunk logs, API requests and source code, and fix them without breaking existing validation contracts."
+          ]
+        },
+        {
+          "heading": "Platform migration & security",
+          "bullets": [
+            "Delivered authentication and IP allow-listing support for 15+ enterprise applications moving from PCF to OpenShift, including secure routing and cleanup of old authentication configuration.",
+            "Implemented custom WAF rules (regex matching, IP policies) with Git- and S3-based configuration for the move to AWS CloudFront and AWS WAFv2.",
+            "Supported the mTLS migration and certificate changes, and tested the DNS cutover with 10+ downstream applications.",
+            "Assessed API gateway migration dependencies, endpoint configuration and downstream integration needs for identity services."
+          ]
+        },
+        {
+          "heading": "Modernisation & quality",
+          "bullets": [
+            "Upgrade Java and Spring Boot across identity services, resolving dependency and shared-library risks before controlled rollouts.",
+            "Add automated tests and SonarQube coverage to older identity components, so regressions are caught before release.",
+            "Support deployment readiness, environment checks and integration testing, working with development, testing and platform teams to clear blockers."
+          ]
+        },
+        {
+          "heading": "AI engineering",
+          "bullets": [
+            "Contributed to an internal agentic AI prototype for change-risk investigation that gathers evidence from operational sources, built in Python with LangChain and LangGraph, with traceable steps and human review.",
+            "Use GitHub Copilot for code analysis, debugging, test writing and technical documentation."
+          ]
+        }
       ],
-      "intro": "I work on the platform behind Telstra's customer sign-in: OAuth 2.0 and OpenID Connect flows, sessions and MFA, and the certificates and edge security underneath."
+      "description": []
     }
   ],
   "education": [
     {
-      "degree": "B.Tech, Electronics & Telecommunication",
-      "institution": "VJTI Mumbai",
+      "degree": "B.Tech, Electronics & Telecommunication (EXTC)",
+      "institution": "Veermata Jijabai Technological Institute (VJTI), Mumbai",
       "startDate": "2019",
       "endDate": "2023"
     }
   ],
   "skills": {
     "Identity & security": [
+      "CIAM",
       "OAuth 2.0",
       "OpenID Connect",
       "SAML 2.0",
       "JWT/JWKS",
-      "MFA",
-      "RBAC",
-      "PKI and X.509",
-      "mTLS"
+      "SCIM",
+      "PingFederate",
+      "SSO",
+      "mTLS",
+      "AWS WAFv2",
+      "OWASP Top 10"
     ],
     "Backend": [
       "Java",
       "Spring Boot",
       "Spring Security",
+      "REST APIs",
+      "Microservices",
+      "JUnit",
       "Python",
       "FastAPI",
-      "SQL",
-      "REST APIs"
+      "SQL"
     ],
-    "Cloud & delivery": [
-      "AWS (CloudFront, WAFv2, Route 53)",
+    "Cloud & DevOps": [
+      "AWS (CloudFront, S3, IAM, Lambda)",
       "OpenShift",
       "Docker",
       "Google Cloud Run",
-      "GitHub Actions"
+      "GitHub Actions",
+      "SonarQube",
+      "Splunk"
     ],
-    "AI & search": [
+    "AI": [
+      "Agentic workflows",
       "RAG",
-      "Qdrant",
-      "ChromaDB",
-      "BM25",
-      "Rerankers",
+      "MCP",
+      "Tool calling",
+      "LangChain",
+      "LangGraph",
       "LLM evaluation",
-      "Gemini",
-      "MCP"
-    ],
-    "Tracking & numerics": [
-      "Kalman filters",
-      "NumPy",
-      "pandas",
-      "C++"
+      "Qdrant",
+      "Gemini"
     ]
   },
   "achievements": [],
@@ -82,8 +113,7 @@
   "skillsUsedIn": {
     "Identity & security": "Telstra",
     "Backend": "Telstra, Atlas, Finertia",
-    "Cloud & delivery": "Telstra, Atlas, Finertia",
-    "AI & search": "Atlas, Sextant",
-    "Tracking & numerics": "VisionTrack, Finertia"
+    "Cloud & DevOps": "Telstra, Atlas, Finertia",
+    "AI": "Atlas, Sextant, Telstra prototype"
   }
 }

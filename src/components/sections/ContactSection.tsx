@@ -1,4 +1,4 @@
-import { Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, MapPin, ArrowUpRight, Download } from 'lucide-react';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import Magnetic from '@/components/ui/Magnetic';
 import { GithubIcon, LinkedinIcon } from '@/components/ui/BrandIcons';
@@ -22,19 +22,31 @@ export default function ContactSection() {
             <span className="section-label">Contact</span>
             <h2 className="section-title">Get in <em>touch</em></h2>
             <p className="section-subtitle">
-              I&apos;m looking for SDE-2 and senior backend roles, especially in identity,
-              platform or applied AI. Email is the fastest way to reach me.
+              I&apos;m open to SDE-2, senior backend and AI engineer roles, especially in
+              identity, platform or agentic AI. Email is the fastest way to reach me, and my
+              résumé is one click away.
             </p>
           </div>
         </AnimatedSection>
 
         <AnimatedSection delay={0.12}>
-          <div className="section-body" style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '40px' }}>
+          <div
+            className="section-body"
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', justifyContent: 'flex-start', marginBottom: '40px' }}
+          >
             <Magnetic>
               <a href={MAILTO} className="btn-primary">
                 Email me <ArrowUpRight size={18} />
               </a>
             </Magnetic>
+            <a
+              href="/resume/Rushikesh_Hulage_Resume.pdf"
+              className="btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Download size={17} aria-hidden="true" /> Résumé (PDF)
+            </a>
           </div>
         </AnimatedSection>
 
