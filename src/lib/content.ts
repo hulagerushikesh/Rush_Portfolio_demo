@@ -7,7 +7,7 @@ import type { Project } from '@/types/content';
 // database or an auth layer; edit the catalog in code and redeploy.)
 
 export async function getPublishedProjects(): Promise<Project[]> {
-  return staticProjects;
+  return [...staticProjects].sort((a, b) => a.sort_order - b.sort_order);
 }
 
 export async function getPublishedProjectBySlug(slug: string): Promise<Project | null> {

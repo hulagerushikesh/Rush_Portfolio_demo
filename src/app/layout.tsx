@@ -20,10 +20,10 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const POSITIONING =
-  "Rushikesh Hulage — software engineer with 3+ years in customer identity and access management at Telstra (Java, Spring Boot, OAuth 2.0, OpenID Connect, PingFederate) who also builds and runs agentic AI systems in Python: a live RAG platform and a published MCP server.";
+  "Rushikesh Hulage — software engineer in Telstra's Customer Identity and Access Management team (Java, Spring Boot, OAuth 2.0, OpenID Connect, PingFederate) who also builds AI applications end to end: document Q&A with cited sources, AI agents and search for AI assistants.";
 
 export const metadata: Metadata = {
-  title: "Rushikesh Hulage — Software Engineer, Customer Identity & Agentic AI",
+  title: "Rushikesh Hulage — Software Engineer, Customer Identity & AI",
   description: POSITIONING,
   keywords: [
     "Rushikesh Hulage",
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Rushikesh Hulage" }],
   openGraph: {
-    title: "Rushikesh Hulage — Software Engineer, Customer Identity & Agentic AI",
+    title: "Rushikesh Hulage — Software Engineer, Customer Identity & AI",
     description: POSITIONING,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rushikesh Hulage — Software Engineer, Customer Identity & Agentic AI",
+    title: "Rushikesh Hulage — Software Engineer, Customer Identity & AI",
     description: POSITIONING,
   },
 };

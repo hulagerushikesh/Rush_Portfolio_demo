@@ -16,8 +16,8 @@ export default function ExperienceSection() {
               Customer identity at <em>Telstra</em>
             </h2>
             <p className="section-subtitle">
-              3+ years on the identity platform behind customer sign-in, grouped by the kind of
-              work.
+              3+ years as part of the team behind Telstra&apos;s customer sign-in platform. My
+              contributions are grouped by the kind of work.
             </p>
           </div>
         </AnimatedSection>

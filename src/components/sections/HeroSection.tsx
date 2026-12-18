@@ -17,10 +17,10 @@ const smallLinks = [
 
 // The facts a recruiter screens for, in the order they usually ask.
 const facts = [
-  { k: 'Role', v: 'Software Engineer, Customer Identity & Access Management at Telstra' },
+  { k: 'Current role', v: 'Software Engineer, Customer Identity & Access Management team, Telstra' },
   { k: 'Experience', v: '3+ years, since July 2023' },
-  { k: 'Core stack', v: 'Java, Spring Boot, OAuth 2.0, OpenID Connect, PingFederate, AWS' },
-  { k: 'AI work', v: 'Agentic RAG, MCP, LangGraph, evaluation, in Python' },
+  { k: 'Expertise', v: 'Identity and sign-in (OAuth 2.0, OpenID Connect, SSO), Java backend services' },
+  { k: 'Also builds', v: 'AI applications in Python: document Q&A, AI agents, search' },
   { k: 'Education', v: 'B.Tech EXTC, VJTI Mumbai, 2023' },
   { k: 'Open to', v: 'SDE-2, senior backend and AI engineer roles' },
   { k: 'Location', v: 'Pune · remote or relocation' },
@@ -117,7 +117,7 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.28 }}
             className="hero-role"
           >
-            Software Engineer · <span className="hero-accent">Customer Identity &amp; Agentic AI</span>
+            Software Engineer · <span className="hero-accent">Customer Identity &amp; AI</span>
           </motion.p>
 
           <motion.p
@@ -126,10 +126,10 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.38 }}
             className="hero-summary"
           >
-            I build the Java and Spring Boot identity services behind Telstra&apos;s customer
-            sign-in, with OAuth, OpenID Connect and PingFederate, and helped move 15+ applications
-            to OpenShift. Outside work I design, ship and run AI systems in Python: a live agentic
-            RAG platform and an MCP server published on PyPI.
+            I&apos;m a software engineer in Telstra&apos;s Customer Identity and Access Management
+            team, working on the services customers use to register, sign in and manage their
+            accounts. Alongside my role, I build AI applications end to end, from search and
+            evaluation to deployment, and publish how well they work.
           </motion.p>
 
           <motion.div

@@ -38,6 +38,7 @@ const scrollToSection = (id: string, behavior: ScrollBehavior) => {
 
 const navItems = [
   { id: 'home', name: 'Home', href: '#home' },
+  { id: 'strengths', name: 'What I bring', href: '#strengths' },
   { id: 'experience', name: 'Experience', href: '#experience' },
   { id: 'projects', name: 'Projects', href: '#projects' },
   { id: 'skills', name: 'Skills', href: '#skills' },
