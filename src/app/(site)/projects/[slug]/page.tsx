@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { ExternalLink, ArrowLeft } from 'lucide-react';
+import { ExternalLink, ArrowLeft, Package } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/BrandIcons';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import { mdxComponents } from '@/components/mdx/mdx-components';
@@ -104,7 +104,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </div>
         )}
 
-        {(project.github_url || project.live_url) && (
+        {(project.github_url || project.live_url || project.package_url) && (
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '40px' }}>
             {project.github_url && (
               <a
@@ -128,6 +128,18 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               >
                 <ExternalLink size={16} strokeWidth={1.75} />
                 <span>Live Demo</span>
+              </a>
+            )}
+            {!project.live_url && project.package_url && (
+              <a
+                href={project.package_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+                style={{ padding: '10px 20px', fontSize: '0.9rem' }}
+              >
+                <Package size={16} strokeWidth={1.75} />
+                <span>Install from PyPI</span>
               </a>
             )}
           </div>
