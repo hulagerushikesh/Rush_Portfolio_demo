@@ -19,11 +19,11 @@ export default async function ProjectsSection() {
       <div className="section-container">
         <AnimatedSection>
           <div className="section-head">
-            <span className="section-label">Work</span>
-            <h2 className="section-title">Selected <em>work</em></h2>
+            <span className="section-label">Personal projects</span>
+            <h2 className="section-title">Projects I&apos;ve <em>built</em></h2>
             <p className="section-subtitle">
-              Four systems I designed, built and run on my own. Each one is live or published,
-              with its results in the open.
+              Built in my own time to go deeper into AI, search and data. Each one is live or
+              published, and each shows what it achieved and where it still falls short.
             </p>
           </div>
         </AnimatedSection>

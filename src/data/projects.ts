@@ -12,7 +12,7 @@ export const staticProjects: Project[] = [
     slug: 'atlas',
     title: 'Atlas — Agentic RAG Platform',
     description:
-      'A multi-tenant RAG platform whose distinguishing part is the verification layer: every answer is graded for faithfulness against its own evidence, and the cost of producing it is attributed to the paisa. Live on Cloud Run.',
+      'An AI assistant that answers questions from a set of documents, shows the source behind every sentence and checks its own answer before you rely on it. Live on Google Cloud.',
     content: [
       'Atlas is a multi-tenant agentic RAG platform — the kind of retrieval backend a product team would build an AI feature on top of. Roughly 12,400 lines of async Python plus a 4,300-line TypeScript console, deployed on Google Cloud Run in asia-south1 and live at [atlas.hulage.in](https://atlas.hulage.in). The code is open at [github.com/hulagerushikesh/atlas](https://github.com/hulagerushikesh/atlas).',
       '',
@@ -52,14 +52,16 @@ export const staticProjects: Project[] = [
       'The site above is live. Anyone can ask questions about the demo DuckDB manual without a key, under a ₹10-a-day cap; uploading your own documents still needs a key, because the cap is real money.',
     ].join('\n'),
     card: {
-      oneLine: 'A document Q&A system that checks its own answers.',
-      problem: 'AI answers over company documents can sound right and still be made up.',
+      oneLine:
+        'An AI assistant that answers questions from documents and shows the source for every sentence.',
+      problem:
+        'AI answers over company documents can sound confident and still be wrong, with no easy way to check them.',
       built:
-        'Hybrid search (vectors plus keywords, fused and reranked) feeding an answer step that cites the exact passage behind every sentence, then grades its own answer. Costs ₹0 while idle, with a hard daily spend cap checked before every paid call.',
+        'Search that combines keyword and meaning-based matching, an answer step that cites its sources, and a final check that scores how well each answer is supported. Runs on Google Cloud with a daily spending limit.',
       result:
-        'Finds the right source every time on its question set, with 99% of each answer backed by a cited passage, at about ₹0.20 a question.',
+        'Finds the right page for every question in its test set, and 99% of each answer is backed by a cited source, at about ₹0.20 a question.',
       tradeoff:
-        'Answers are fully correct about three times in four, so that is the next thing to improve. HyDE was tried and dropped: 56% slower for no gain.',
+        'Answers are fully correct about three times in four, so that is the next thing to improve. An extra technique (HyDE) was tested and dropped because it made answers slower without making them better.',
     },
     image_url: null,
     technologies: ['Python', 'FastAPI', 'Qdrant', 'Gemini', 'Cloud Run', 'Docker'],
@@ -78,7 +80,7 @@ export const staticProjects: Project[] = [
     slug: 'visiontrack',
     title: 'VisionTrack — Multi-Object Tracking Study',
     description:
-      'A multi-object tracker built from first principles — Kalman filter, Hungarian assignment and ByteTrack association — used for a significance-tested study of which tracking tricks actually help. On PyPI, with a C++ version 21–69× faster.',
+      'A system that follows people and objects across video frames, written from scratch and used for a careful study of which tracking techniques really help. Published on PyPI, with a C++ version 21–69× faster.',
     content: [
       'VisionTrack is a real-time multi-object tracker written from first principles — no third-party tracking libraries — then packaged as a real SDK and a live demo site. It is published on PyPI as [`visiontrack-mot`](https://pypi.org/project/visiontrack-mot/) and runs in the browser at [visiontrack.hulage.in](https://visiontrack.hulage.in).',
       '',
@@ -109,14 +111,16 @@ export const staticProjects: Project[] = [
       'The core algorithm was ported to JavaScript so the site runs an on-device webcam tracker with nothing leaving your machine, alongside teaching, benchmark, and video-upload routes that make the internals legible to both engineers and non-technical visitors.',
     ].join('\n'),
     card: {
-      oneLine: 'A multi-object tracker written from scratch, used to test which common tracking tricks actually help.',
-      problem: 'Tracking results are usually one run of one setup, so nobody can tell which tricks really help and which are noise.',
+      oneLine:
+        'Follows people and objects across video, built from scratch to test what really works.',
+      problem:
+        'Tracking results are often reported from a single run, so it is hard to tell which improvements are real.',
       built:
-        'Kalman filter, Hungarian matching and ByteTrack in NumPy, checked against the standard scoring tool, plus an experiment harness with repeated seeds and significance tests. On PyPI, with a separate C++ version that is 21–69× faster and matches the Python output bit for bit.',
+        'The tracking maths written by hand in Python and checked against the standard scoring tool, with every experiment repeated and tested for statistical significance. A C++ version gives identical output 21–69× faster.',
       result:
-        'Showed that appearance matching significantly cuts identity mix-ups on two public benchmarks. The C++ engine runs 21–69× faster than Python with identical output.',
+        'Showed that matching by appearance clearly reduces identity mix-ups on two public video benchmarks.',
       tradeoff:
-        'The learned motion model predicted dance movement 12.5% better but made tracking worse on both datasets. The study publishes that negative result instead of dropping it.',
+        'A learned motion model predicted movement 12.5% better but made tracking worse overall. That negative result is published rather than hidden.',
     },
     image_url: null,
     technologies: ['Python', 'NumPy', 'C++', 'Kalman Filter', 'ByteTrack', 'PyPI'],
@@ -126,7 +130,7 @@ export const staticProjects: Project[] = [
     live_url: 'https://visiontrack.hulage.in',
     project_date: '2026-08-01',
     published: true,
-    sort_order: 2,
+    sort_order: 3,
     created_at: now,
     updated_at: now,
   },
@@ -135,7 +139,7 @@ export const staticProjects: Project[] = [
     slug: 'finertia',
     title: 'Finertia — Strategy Backtesting That Argues Back',
     description:
-      'Backtest momentum, MACD and Bollinger strategies on US and Indian stocks in seconds, then find out whether the result is skill or luck. Hand-written pandas/numpy engine, walk-forward and overfitting checks on every run. Live.',
+      'A stock strategy tester for US and Indian markets that tells you whether a good result is skill or luck, by checking every result on data it has not seen. Live.',
     content: [
       'Finertia answers “if I had traded this strategy on this stock, what would have happened — and how much of that is luck?” in seconds, with no install and no code. It backtests momentum, MACD and Bollinger mean-reversion strategies on a single stock or a multi-stock portfolio, against buy-and-hold on every run. It is live at [finertia.hulage.in](https://finertia.hulage.in), and [/demo](https://finertia.hulage.in/demo) runs one without an account.',
       '',
@@ -159,14 +163,16 @@ export const staticProjects: Project[] = [
       'FastAPI + React + Firebase, pandas/numpy for the numerics, Cloud Run + Vercel for hosting. Submitted to Builders Pitch Fest 2026 (BFSI track).',
     ].join('\n'),
     card: {
-      oneLine: 'Strategy backtesting that tells you whether a result is skill or luck.',
-      problem: 'Most backtests are tuned and judged on the same data, so they look better than they are.',
+      oneLine:
+        'A stock strategy tester that tells you whether a good result is skill or luck.',
+      problem:
+        'Most strategy tests are tuned and judged on the same data, so they look better than they really are.',
       built:
-        'A hand-written pandas and NumPy engine for US and Indian stocks, with walk-forward testing, permutation tests and overfitting checks on every run.',
+        'A testing engine for US and Indian stocks, written by hand in Python, that checks every result on unseen data and runs statistical tests for luck.',
       result:
-        'Of 50 Nifty 50 strategy-and-stock pairs that beat buy-and-hold on paper, only 4 held up on unseen data and luck checks, so it catches the fakes before money does.',
+        'Of 50 Nifty 50 strategy-and-stock pairs that beat simply holding the stock on paper, only 4 held up on unseen data and the luck checks.',
       tradeoff:
-        'On Apple, the verdict flips with the time window chosen, and the write-up says so plainly instead of picking the flattering one.',
+        'For Apple, the verdict changes with the time period chosen, and the write-up says so plainly.',
     },
     image_url: null,
     technologies: ['FastAPI', 'React', 'Firebase', 'pandas', 'NumPy', 'Cloud Run', 'Playwright'],
@@ -176,7 +182,7 @@ export const staticProjects: Project[] = [
     live_url: 'https://finertia.hulage.in',
     project_date: '2026-09-15',
     published: true,
-    sort_order: 3,
+    sort_order: 4,
     created_at: now,
     updated_at: now,
   },
@@ -185,7 +191,7 @@ export const staticProjects: Project[] = [
     slug: 'sextant',
     title: 'Sextant — MCP-Native Retrieval Engine',
     description:
-      'A retrieval system whose knowledge base is a real MCP server — its own process, usable in any MCP client, installable from PyPI as sextant-kb and listed in the official MCP registry. Every retrieval stage is there because a measurement said so. Open source, MIT.',
+      'A document search tool that AI assistants such as Claude, Codex and Cursor can use directly through the Model Context Protocol (MCP). Open source, on PyPI as sextant-kb and listed in the official MCP registry.',
     content: [
       'Sextant is a retrieval system built on the Model Context Protocol. The knowledge base is not an internal module — it is a real MCP server that runs as its own process and speaks JSON-RPC over stdio, so an IDE assistant, an agent or a chat app can query it natively with no glue code. It is published on PyPI as [`sextant-kb`](https://pypi.org/project/sextant-kb/) (MIT), listed in the official MCP registry, and open source at [github.com/hulagerushikesh/sextant](https://github.com/hulagerushikesh/sextant).',
       '',
@@ -219,14 +225,16 @@ export const staticProjects: Project[] = [
       'Recent versions also read scanned PDFs with text recognition (English by default, Hindi and Marathi on request) and name each document by its path, so files that share a name are all indexed. A hosted version was built and verified with test accounts, then removed in November 2026 to keep costs at zero: the package is the part you can run yourself today.',
     ].join('\n'),
     card: {
-      oneLine: 'Document search that any AI assistant can use, as an MCP server.',
-      problem: 'An assistant’s search tool can quietly get worse, and nobody notices.',
+      oneLine:
+        'A document search tool that AI assistants like Claude and Cursor can use directly.',
+      problem:
+        'AI assistants need a reliable way to search your own documents, and search quality can quietly get worse over time.',
       built:
-        'Keyword and vector search, fused and reranked, graded against a 65-question set with a check that fails the build on any drop. Reads scanned PDFs, including Hindi and Marathi. On PyPI as sextant-kb and listed in the official MCP registry, MIT licence.',
+        'A search server built on the Model Context Protocol (MCP), installable in one line. It hides sensitive data such as card numbers and passwords, reads scanned PDFs, and checks its own search quality on every change.',
       result:
-        'Puts the right passage first 93% of the time, up from 87% with plain search, and beats the published baseline on three public benchmarks.',
+        'Puts the right passage first 93% of the time, up from 87% with basic search, and beats a standard baseline on three public benchmarks.',
       tradeoff:
-        'Its own keyword stage loses to standard BM25 on all three public sets, and the results page says so first. HyDE, prompt caching and smaller chunks were each measured and turned down.',
+        'Its keyword search on its own is weaker than the standard version on public tests, and the results page says so openly.',
     },
     image_url: null,
     technologies: ['Python', 'MCP', 'ChromaDB', 'Gemini', 'FastAPI', 'PyPI'],
@@ -237,7 +245,7 @@ export const staticProjects: Project[] = [
     package_url: 'https://pypi.org/project/sextant-kb/',
     project_date: '2026-09-20',
     published: true,
-    sort_order: 4,
+    sort_order: 2,
     created_at: now,
     updated_at: now,
   },

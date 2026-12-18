@@ -17,6 +17,8 @@ export interface ResumeData {
     startDate: string;
     endDate: string;
     intro?: string;
+    /** Bullets grouped under short headings (identity, migration, quality, AI). */
+    groups?: Array<{ heading: string; bullets: string[] }>;
     description: string[];
   }>;
   education: Array<{

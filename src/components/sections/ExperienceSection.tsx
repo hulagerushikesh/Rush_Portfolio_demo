@@ -12,11 +12,17 @@ export default function ExperienceSection() {
         <AnimatedSection>
           <div className="section-head">
             <span className="section-label">Experience</span>
-            <h2 className="section-title">Customer sign-in at <em>Telstra</em></h2>
+            <h2 className="section-title">
+              Customer identity at <em>Telstra</em>
+            </h2>
+            <p className="section-subtitle">
+              3+ years as part of the team behind Telstra&apos;s customer sign-in platform. My
+              contributions are grouped by the kind of work.
+            </p>
           </div>
         </AnimatedSection>
 
-        <div className="section-body">
+        <div className="section-body wide">
           <div style={{ display: 'grid', gap: '28px' }}>
             {resume.experience.map((exp, i) => (
               <AnimatedSection key={i} delay={0.1 * i} variant="fadeLeft">
@@ -33,20 +39,27 @@ export default function ExperienceSection() {
                     </span>
                   </div>
                   {exp.intro && <p className="xp-intro">{exp.intro}</p>}
-                  <ul>
-                    {exp.description.map((bullet, j) => {
-                      // Lead sentence is the outcome; bold it so a skim reads results first.
-                      const cut = bullet.indexOf('. ');
-                      return cut > 0 && !bullet.startsWith('Java') ? (
-                        <li key={j}>
-                          <strong className="xp-outcome">{bullet.slice(0, cut + 1)}</strong>
-                          {bullet.slice(cut + 1)}
-                        </li>
-                      ) : (
-                        <li key={j}>{bullet}</li>
-                      );
-                    })}
-                  </ul>
+
+                  {exp.groups ? (
+                    <div className="xp-groups">
+                      {exp.groups.map((group) => (
+                        <div key={group.heading} className="xp-group">
+                          <h4 className="xp-group-title">{group.heading}</h4>
+                          <ul>
+                            {group.bullets.map((bullet) => (
+                              <li key={bullet}>{bullet}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <ul>
+                      {exp.description.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </AnimatedSection>
             ))}

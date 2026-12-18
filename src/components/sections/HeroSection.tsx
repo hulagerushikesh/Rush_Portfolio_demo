@@ -2,15 +2,28 @@
 
 import { useRef, useEffect } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
-import { FileText } from 'lucide-react';
+import { Download, Mail } from 'lucide-react';
 import Magnetic from '@/components/ui/Magnetic';
 import { GithubIcon, LinkedinIcon } from '@/components/ui/BrandIcons';
 import { usePrefersReducedMotion } from '@/lib/motion';
 
+const RESUME = '/resume/Rushikesh_Hulage_Resume.pdf';
+const EMAIL = 'hulagerushikesh@gmail.com';
+
 const smallLinks = [
   { label: 'GitHub', href: 'https://github.com/hulagerushikesh', Icon: GithubIcon },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/RushikeshHulage/', Icon: LinkedinIcon },
-  { label: 'Résumé (PDF)', href: '/resume/Rushikesh_Hulage_Resume.pdf', Icon: FileText },
+];
+
+// The facts a recruiter screens for, in the order they usually ask.
+const facts = [
+  { k: 'Current role', v: 'Software Engineer, Customer Identity & Access Management team, Telstra' },
+  { k: 'Experience', v: '3+ years, since July 2023' },
+  { k: 'Expertise', v: 'Identity and sign-in (OAuth 2.0, OpenID Connect, SSO), Java backend services' },
+  { k: 'Also builds', v: 'AI applications in Python: document Q&A, AI agents, search' },
+  { k: 'Education', v: 'B.Tech EXTC, VJTI Mumbai, 2023' },
+  { k: 'Open to', v: 'SDE-2, senior backend and AI engineer roles' },
+  { k: 'Location', v: 'Pune · remote or relocation' },
 ];
 
 export default function HeroSection() {
@@ -24,8 +37,8 @@ export default function HeroSection() {
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 70]);
 
-  // Cursor parallax for the ambient background orbs — a soft spring so they
-  // drift, not snap. Disabled for reduced-motion and touch (no hover) devices.
+  // Cursor parallax for the ambient background — a soft spring so it drifts,
+  // not snaps. Disabled for reduced-motion and touch (no hover) devices.
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const ox = useSpring(px, { stiffness: 40, damping: 18, mass: 0.6 });
@@ -64,144 +77,82 @@ export default function HeroSection() {
       />
 
       <motion.div
-        className="section-container hero-grid hero-single"
+        className="section-container hero-grid"
         style={{
           position: 'relative',
           zIndex: 1,
           width: '100%',
-          paddingTop: 'clamp(116px, 16vh, 180px)',
-          paddingBottom: 'clamp(56px, 9vh, 110px)',
+          paddingTop: 'clamp(116px, 16vh, 170px)',
+          paddingBottom: 'clamp(56px, 9vh, 100px)',
           opacity: reducedMotion ? 1 : heroOpacity,
           y: reducedMotion ? 0 : heroY,
         }}
       >
-        {/* ── LEFT: positioning ───────────────────────────────────── */}
+        {/* ── LEFT: who I am ─────────────────────────────────────── */}
         <div className="hero-left">
-          {/* Availability pill */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="glass"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '10px',
-              fontFamily: 'var(--font-display)',
-              fontSize: '0.76rem',
-              fontWeight: 500,
-              letterSpacing: '0.04em',
-              color: 'var(--text-secondary)',
-              padding: '8px 16px',
-              marginBottom: '26px',
-              borderRadius: 'var(--radius-full)',
-              boxShadow: 'var(--shadow-soft)',
-            }}
+            className="glass hero-pill"
           >
-            <span
-              style={{
-                position: 'relative',
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                background: 'var(--accent-primary)',
-              }}
-            >
-              <span
-                className="animate-pulse-glow"
-                style={{
-                  position: 'absolute',
-                  inset: '-4px',
-                  borderRadius: '50%',
-                  border: '1.5px solid var(--accent-primary)',
-                }}
-              />
+            <span className="hero-pill-dot">
+              <span className="animate-pulse-glow hero-pill-ring" />
             </span>
-            Open to SDE-2 and senior backend roles · relocation or remote
+            Open to new roles
           </motion.div>
-
-          {/* Eyebrow — name demoted to a label. On ≤560px the name prefix is
-             hidden so it fits on one line as "Software Engineer, Telstra". */}
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-            className="hero-eyebrow"
-            style={{
-              fontFamily: 'var(--font-geist-sans)',
-              fontSize: '0.8rem',
-              fontWeight: 600,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'var(--accent-text)',
-              margin: '0 0 14px',
-            }}
-          >
-            <span className="hero-eyebrow-name">Rushikesh Hulage · </span>Software Engineer · Pune, India
-          </motion.p>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 600,
-              fontSize: 'clamp(2.1rem, 4.8vw, 3.4rem)',
-              lineHeight: 1.08,
-              letterSpacing: '-0.03em',
-              color: 'var(--text-primary)',
-              maxWidth: '22ch',
-              margin: '0 0 22px',
-            }}
+            transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="hero-name"
           >
-            Backend engineer on Telstra&apos;s customer sign-in platform. I also build and run my
-            own <span className="hero-accent">AI systems</span>.
+            Rushikesh Hulage
           </motion.h1>
 
-          {/* Subline — concrete scope */}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.28 }}
+            className="hero-role"
+          >
+            Software Engineer · <span className="hero-accent">Customer Identity &amp; AI</span>
+          </motion.p>
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            style={{
-              fontSize: 'clamp(1.02rem, 1.5vw, 1.24rem)',
-              lineHeight: 1.6,
-              maxWidth: '52ch',
-              color: 'var(--text-secondary)',
-              fontWeight: 400,
-              margin: '0 0 26px',
-            }}
+            transition={{ duration: 0.6, delay: 0.38 }}
+            className="hero-summary"
           >
-            Three years on OAuth 2.0, OpenID Connect and mTLS at enterprise scale, including a
-            team migration of 15+ apps with zero sign-in downtime. Outside work, Atlas,
-            VisionTrack and Finertia are live and Sextant is on PyPI, each with its results
-            published.
+            I&apos;m a software engineer in Telstra&apos;s Customer Identity and Access Management
+            team, working on the services customers use to register, sign in and manage their
+            accounts. Alongside my role, I build AI applications end to end, from search and
+            evaluation to deployment, and publish how well they work.
           </motion.p>
 
-          {/* CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.52 }}
-            style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', margin: '8px 0 30px' }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', margin: '4px 0 28px' }}
           >
             <Magnetic>
-              <a href="#projects" className="btn-primary">
-                See my work <span>↓</span>
+              <a href={RESUME} className="btn-primary" target="_blank" rel="noopener noreferrer">
+                <Download size={17} aria-hidden="true" /> Résumé (PDF)
               </a>
             </Magnetic>
-            <a href="mailto:hulagerushikesh@gmail.com" className="btn-secondary">
-              Email me
+            <a href={`mailto:${EMAIL}`} className="btn-secondary">
+              <Mail size={17} aria-hidden="true" /> Email me
             </a>
           </motion.div>
 
-          {/* Small links */}
           <motion.nav
-            aria-label="Profiles and résumé"
+            aria-label="Profiles"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
+            transition={{ duration: 0.6, delay: 0.66 }}
             className="hero-links"
           >
             {smallLinks.map(({ label, href, Icon }) => (
@@ -216,9 +167,38 @@ export default function HeroSection() {
                 {label}
               </a>
             ))}
+            <a href="#projects" className="link-underline">
+              See my work ↓
+            </a>
           </motion.nav>
         </div>
 
+        {/* ── RIGHT: profile at a glance ─────────────────────────── */}
+        <motion.aside
+          aria-label="Profile at a glance"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className="glass hero-card"
+        >
+          <div className="hero-card-head">
+            <div className="hero-avatar" aria-hidden="true">
+              RH
+            </div>
+            <div>
+              <div className="hero-card-name">At a glance</div>
+              <div className="hero-card-sub">For recruiters and hiring managers</div>
+            </div>
+          </div>
+          <dl className="hero-facts">
+            {facts.map(({ k, v }) => (
+              <div key={k} className="hero-fact">
+                <dt className="hero-fact-k">{k}</dt>
+                <dd className="hero-fact-v">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </motion.aside>
       </motion.div>
     </section>
   );
