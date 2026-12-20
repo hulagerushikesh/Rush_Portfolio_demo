@@ -120,17 +120,26 @@ export default function HeroSection() {
             Software Engineer · <span className="hero-accent">Customer Identity &amp; AI</span>
           </motion.p>
 
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.38 }}
             className="hero-summary"
           >
-            I&apos;m a software engineer in Telstra&apos;s Customer Identity and Access Management
-            team, working on the services customers use to register, sign in and manage their
-            accounts. Alongside my role, I build AI applications end to end, from search and
-            evaluation to deployment, and publish how well they work.
-          </motion.p>
+            <p>
+              I&apos;m a software engineer working where security meets everyday customer
+              experience. At Telstra, I&apos;m part of the Customer Identity and Access Management
+              team, building and maintaining the backend services that handle customer
+              registration, sign-in and account management with OAuth 2.0, OpenID Connect and
+              single sign-on. I&apos;ve also supported the team&apos;s move to OpenShift, helping
+              with authentication changes for 15+ enterprise applications.
+            </p>
+            <p>
+              Alongside this, I build AI applications in Python, such as document Q&amp;A, AI
+              agents and search. I take each one from idea to a live product and measure how well
+              it actually performs.
+            </p>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
