@@ -1451,6 +1451,8 @@ section[id] {
   color: var(--text-secondary);
   margin: 0 0 26px;
 }
+.hero-summary p { margin: 0; }
+.hero-summary p + p { margin-top: 12px; }
 @media (min-width: 900px) {
   .hero-grid .hero-card { margin-top: 52px; }
 }
